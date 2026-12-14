@@ -5,44 +5,21 @@ export default function Login() {
   const navigate = useNavigate();
   const [isHacking, setIsHacking] = useState(false);
   const [terminalText, setTerminalText] = useState('');
-  const [glitchText, setGlitchText] = useState('МОДХЕЛПЕР');
-
   useEffect(() => {
     if (localStorage.getItem('token')) navigate('/');
-    
-    // Glitch effect for title
-    const glitchInterval = setInterval(() => {
-      const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
-      const original = 'МОДХЕЛПЕР';
-      let glitched = '';
-      
-      for (let i = 0; i < original.length; i++) {
-        if (Math.random() > 0.9) {
-          glitched += glitchChars[Math.floor(Math.random() * glitchChars.length)];
-        } else {
-          glitched += original[i];
-        }
-      }
-      
-      setGlitchText(glitched);
-      
-      setTimeout(() => setGlitchText('МОДХЕЛПЕР'), 100);
-    }, 3000);
-
-    return () => clearInterval(glitchInterval);
   }, [navigate]);
 
   const handleDemoLogin = () => {
     setIsHacking(true);
     
     const hackingSequence = [
-      'Инициализация подключения...',
-      'Обход брандмауэра...',
-      'Расшифровка протоколов...',
-      'Доступ к мейнфрейму...',
-      'Внедрение полезной нагрузки...',
-      'Аутентификация успешна!',
-      'Добро пожаловать, Агент.'
+      'Подготовка демонстрации…',
+      'Открываем панели…',
+      'Загружаем внешний вид…',
+      'Готовим примеры…',
+      'Настраиваем интерфейс…',
+      'Демонстрация готова.',
+      'Открываем обзор.'
     ];
     
     let currentIndex = 0;
@@ -84,7 +61,7 @@ export default function Login() {
             {/* Header */}
             <div className="text-center mb-8">
               <h1 className="text-4xl font-mono font-bold text-green-400 mb-2 tracking-wider glitch-text">
-                {glitchText}
+                Пульт модерации
               </h1>
               <div className="flex items-center justify-center space-x-2 text-green-300">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
@@ -99,7 +76,7 @@ export default function Login() {
                 <span className="text-green-500 mr-2">●</span>
                 СТАТУС СИСТЕМЫ
               </div>
-              <div className="text-green-300 space-y-1 pl-4">
+              <div className="text-green-300 space-y-1 pl-4 mod-status">
                 <div className="flex justify-between">
                   <span>БОТ_ID:</span>
                   <span className="text-cyan-400">@GuardianGazhBot</span>
@@ -123,14 +100,15 @@ export default function Login() {
             <div className="space-y-4">
               <button 
                 onClick={handleDemoLogin}
-                className="w-full bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-black font-mono font-bold py-3 px-6 rounded border-2 border-green-400 shadow-lg shadow-green-500/50 transition-all duration-300 transform hover:scale-105 hover:shadow-green-400/70"
+                className="mod-primary"
               >
                 <span className="flex items-center justify-center space-x-2">
                   <span>⚡</span>
-                  <span>НАЧАТЬ ВЗЛОМ</span>
+                  <span>Открыть демо</span>
                   <span>⚡</span>
                 </span>
               </button>
+              <p className="mod-demo-note">В демонстрации используются тестовые данные.</p>
 
               <div className="border border-blue-500/30 rounded p-4 bg-blue-900/10">
                 <div className="text-blue-400 text-sm font-mono mb-2">
@@ -164,7 +142,7 @@ export default function Login() {
           <div className="cyber-panel bg-black/90 backdrop-blur-sm border border-green-500 rounded-lg p-6 max-w-2xl w-full shadow-2xl shadow-green-500/30">
             <div className="text-green-400 font-mono text-sm mb-4 flex items-center">
               <div className="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></div>
-              ВЗЛОМ В ПРОЦЕССЕ...
+              ПОДГОТОВКА ДЕМО…
             </div>
             <div className="bg-black rounded p-4 h-64 overflow-y-auto">
               <pre className="text-green-300 font-mono text-sm whitespace-pre-wrap">

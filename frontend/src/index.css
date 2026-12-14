@@ -1,11 +1,57 @@
-/* frontend/src/index.css */
-body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f5f5f5;
-    color: #333;
-  }
-  * {
-    box-sizing: border-box;
-  }
-  
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: system-ui, sans-serif;
+  color: #e7f2f7;
+  background: #0c1820;
+  color-scheme: dark;
+}
+body { margin: 0; min-width: 320px; }
+.mod-console {
+  --signal: #9ee8ec;
+  --surface: #142a36;
+  --line: #43616f;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 86% 0%, #163b4b, transparent 62%), #0c1820;
+}
+.mod-console .bg-black { background-color: #0c1820; }
+.mod-console .cyber-panel, .mod-console .cyber-card {
+  background: var(--surface);
+  color: #e7f2f7;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px #040b1055;
+  border-radius: 12px;
+}
+.mod-console .cyber-panel::before { display: none; }
+.mod-console :is(.glitch-text,.glitch-number) { text-shadow: none; animation: none; }
+.mod-console .matrix-bg, .mod-console .cyber-grid { animation: none; }
+.mod-console h1 { font-size: clamp(24px, 5vw, 41px); line-height: 1.16; letter-spacing: -.025em; color: var(--signal); overflow-wrap: anywhere; }
+.mod-console :is(.text-green-300,.text-green-400,.text-cyan-300,.text-cyan-400) { color: var(--signal); }
+.mod-console :is(.text-gray-400,.text-gray-500) { color: #acbfca; }
+.mod-console .mod-primary {
+  display: flex; justify-content: center; align-items: center; min-height: 48px; width: 100%;
+  border-radius: 8px; border: 1px solid #bdf2f5; color: #0c282e;
+  background: #9ee8ec; font-weight: 750; padding: 9px 14px;
+}
+.mod-console .mod-primary:hover { background: #c1fbff; }
+.mod-console :is(a,button,input,select):focus-visible { outline: 2px solid #b4f7ff; outline-offset: 3px; }
+.mod-console .mod-demo-note { margin-top: 10px; font-size: .82rem; color: #bfd1d9; }
+@media (max-width: 560px) {
+  .mod-console .cyber-panel { padding: 16px; }
+  .mod-console .cyber-card { padding: 13px; }
+  .mod-console .mod-status > div { gap: 5px 12px; flex-wrap: wrap; }
+  .mod-console .mod-status span { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mod-console *, .mod-console *::after, .mod-console *::before { animation-duration: .01ms!important; transition-duration: .01ms!important; }
+}
+.mod-main { min-width: 0; width: 100%; }
+.mod-dashboard-heading, .mod-dashboard-meta { gap: 8px 16px; }
+@media (max-width: 560px) {
+  .mod-console .mod-main { padding: 0; }
+  .mod-main > div > .p-6 { padding: 14px; }
+  .mod-dashboard-heading, .mod-dashboard-meta { flex-wrap: wrap; }
+  .mod-dashboard-heading > .text-right { text-align: left; }
+}

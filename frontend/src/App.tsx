@@ -11,7 +11,7 @@ function MainLayout() {
   return (
     <div className="flex">
       {/* Тут можно Sidebar + Header */}
-      <div className="flex-1 p-4">
+      <div className="mod-main flex-1 p-4">
         <Outlet /> {/* Показывает вложенные страницы */}
       </div>
     </div>
