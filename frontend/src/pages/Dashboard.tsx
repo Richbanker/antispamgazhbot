@@ -35,7 +35,7 @@ export default function Dashboard() {
     <div className={`cyber-card bg-black/80 backdrop-blur-sm border border-${color}-500/50 rounded-lg p-6 relative overflow-hidden`}>
       <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-${color}-500 to-transparent`}></div>
       
-      <div className="flex items-center justify-between mb-4">
+      <div className="mod-dashboard-heading flex items-center justify-between mb-4">
         <div className={`text-${color}-400 text-2xl`}>{icon}</div>
         <div className={`text-xs font-mono text-${color}-300 bg-${color}-900/30 px-2 py-1 rounded`}>
           {trend > 0 ? '↗' : trend < 0 ? '↘' : '→'} {Math.abs(trend)}%
@@ -68,12 +68,12 @@ export default function Dashboard() {
       <div className="relative z-10 p-6">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
+          <div className="mod-dashboard-heading flex items-center justify-between mb-4">
             <div>
               <h1 className="text-4xl font-mono font-bold text-green-400 mb-2 glitch-text">
                 МАТРИЦА УПРАВЛЕНИЯ
               </h1>
-              <div className="flex items-center space-x-4 text-sm font-mono">
+              <div className="mod-dashboard-meta flex items-center text-sm font-mono">
                 <div className="flex items-center">
                   <div className={`w-3 h-3 ${isOnline ? 'bg-green-500' : 'bg-red-500'} rounded-full mr-2 animate-pulse`}></div>
                   <span className="text-green-300">СИСТЕМА {isOnline ? 'В СЕТИ' : 'ОТКЛЮЧЕНА'}</span>

@@ -7,7 +7,7 @@ import './index.css';
 function Providers({ children }: { children: React.ReactNode }) {
   return (
     <BrowserRouter>
-      {children}
+      <div className="mod-console">{children}</div>
     </BrowserRouter>
   );
 }
